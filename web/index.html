@@ -123,6 +123,89 @@
       border-radius: 8px;
       cursor: pointer;
     }
+    .pipeline-section {
+      margin-top: 80px;
+      padding: 60px 40px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .pipeline-section h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .pipeline-intro {
+      text-align: center;
+      color: #888;
+      font-size: 1.1rem;
+      margin-bottom: 50px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    .pipeline-step {
+      display: flex;
+      gap: 16px;
+    }
+    .step-number {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .step-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .step-content p {
+      color: #999;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .pipeline-tech, .pipeline-philosophy {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 30px;
+    }
+    .pipeline-tech h3, .pipeline-philosophy h3 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #667eea;
+    }
+    .pipeline-tech ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .pipeline-tech li {
+      color: #999;
+      font-size: 0.9rem;
+    }
+    .pipeline-tech strong {
+      color: #ccc;
+    }
+    .pipeline-philosophy p {
+      color: #999;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
     footer {
       text-align: center;
       margin-top: 80px;
@@ -153,9 +236,63 @@
     
     <main class="games-grid" id="games-grid"></main>
     
+    <section class="pipeline-section" id="about">
+      <h2>🤖 How This Works</h2>
+      <p class="pipeline-intro">This site is updated automatically every night by an AI-powered pipeline. No humans write this code.</p>
+      
+      <div class="pipeline-steps">
+        <div class="pipeline-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Market Research</h3>
+            <p>Claude analyzes current App Store trends, top charts, and player reviews to identify gaps in the puzzle game market.</p>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Concept Generation</h3>
+            <p>Based on research, novel game concepts are generated focusing on single-mechanic gameplay that can be built in under 500 lines of code.</p>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Cross-Vendor Review</h3>
+            <p>Google's Gemini reviews each concept and codebase as a "grandmaster" engineer, catching bugs and antipatterns that a single AI might miss.</p>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Build & Deploy</h3>
+            <p>Claude Code writes the Flutter/Dart game, compiles to WebAssembly, and deploys to Cloudflare Pages—all autonomously.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="pipeline-tech">
+        <h3>Tech Stack</h3>
+        <ul>
+          <li><strong>Orchestration:</strong> OpenClaw (autonomous AI agent framework)</li>
+          <li><strong>Primary AI:</strong> Claude Opus 4 (Anthropic)</li>
+          <li><strong>Code Review:</strong> Gemini Pro (Google) — cross-vendor validation</li>
+          <li><strong>Coding Agent:</strong> Claude Code with autonomous permissions</li>
+          <li><strong>Game Engine:</strong> Flutter + Flame (compiled to WASM)</li>
+          <li><strong>Hosting:</strong> Cloudflare Pages (auto-deploy from GitHub)</li>
+          <li><strong>Schedule:</strong> Nightly at 2am ET, targeting 5 new games per run</li>
+        </ul>
+      </div>
+      
+      <div class="pipeline-philosophy">
+        <h3>Why Cross-Vendor AI Review?</h3>
+        <p>AI systems from the same company may share blind spots. By having Gemini review Claude's work (and vice versa), we catch issues that single-vendor development misses. Tonight, Gemini found a stack overflow bug in our flood-fill algorithm that Claude missed. Different perspectives make better code.</p>
+      </div>
+    </section>
+    
     <footer>
       <p>Built with <a href="https://github.com/openclaw/openclaw">OpenClaw</a> + Claude Code</p>
-      <p style="margin-top: 8px;">Games generated nightly at 2am ET</p>
+      <p style="margin-top: 8px;">Targeting 5 new games nightly at 2am ET</p>
     </footer>
   </div>
   

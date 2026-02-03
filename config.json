@@ -1,5 +1,5 @@
 {
-  "nightlyGoal": 2,
+  "nightlyGoal": 5,
   "maxGamesPerRun": 3,
   "platform": "flutter",
   "buildTarget": "web",
