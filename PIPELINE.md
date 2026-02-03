@@ -19,6 +19,7 @@ Autonomous game ideation, validation, and development using OpenClaw + Claude Co
 
 ### Phase 3: Validate (~2 min)
 - Select one concept for MVP
+- **Run Gemini concept review:** `./scripts/gemini-review.sh concepts/YYYY-MM-DD-concepts.md concept`
 - Define minimal scope (one mechanic, one screen)
 - Confirm technical feasibility
 - Output: Update `state.json` with selection
@@ -31,12 +32,13 @@ Autonomous game ideation, validation, and development using OpenClaw + Claude Co
 - Build for web (WASM)
 - Output: `projects/<game_name>/`
 
-### Phase 5: Test (~5 min)
+### Phase 5: Test & Review (~5 min)
 - Serve web build locally
 - Take screenshot of running game
 - Verify visual correctness
-- (Future: Flutter integration tests)
-- Output: `projects/<game_name>/screenshots/`
+- **Run Gemini code review:** `./scripts/gemini-review.sh projects/<game_name>/lib/ code`
+- Log review score and issues to `projects/<game_name>/REVIEW.md`
+- Output: `projects/<game_name>/screenshots/`, `REVIEW.md`
 
 ### Phase 6: Document (~5 min)
 - Generate PITCH.md with:
