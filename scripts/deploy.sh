@@ -29,8 +29,9 @@ for game in projects/*/; do
   fi
 done
 
-# Update landing page (regenerate from games.json or keep embedded)
-echo "🏠 Landing page ready"
+# Update landing page
+echo "🏠 Copying landing page..."
+cp web/index.html docs/index.html
 
 # Git commit and push
 echo "🚀 Pushing to GitHub..."
