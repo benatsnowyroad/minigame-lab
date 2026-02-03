@@ -1,6 +1,6 @@
 {
   "phase": "complete",
-  "currentProject": "flood",
+  "currentProject": "bridge",
   "history": [
     {
       "date": "2026-02-03",
@@ -26,9 +26,65 @@
       "date": "2026-02-03",
       "action": "verify",
       "notes": "flutter analyze passed, iOS build succeeded"
+    },
+    {
+      "date": "2026-02-03T02:00:00",
+      "action": "nightly-run",
+      "notes": "Night pipeline: Generated 5 concepts (Orbit, Trace, Stack, Bounce, Pulse)"
+    },
+    {
+      "date": "2026-02-03T02:05:00",
+      "action": "build-orbit",
+      "notes": "Built Orbit - timing puzzle, satellite orbital mechanics, ~250 lines"
+    },
+    {
+      "date": "2026-02-03T02:08:00",
+      "action": "build-trace",
+      "notes": "Built Trace - path-drawing Hamiltonian puzzle, ~280 lines"
+    },
+    {
+      "date": "2026-02-03T02:12:00",
+      "action": "build-bounce",
+      "notes": "Built Bounce - reflection/deflector puzzle, ~350 lines"
+    },
+    {
+      "date": "2026-02-03T02:15:00",
+      "action": "batch2-ideate",
+      "notes": "Generated 5 new concepts: Shatter, Ring, Tilt, Fold, Bridge"
+    },
+    {
+      "date": "2026-02-03T02:18:00",
+      "action": "build-shatter",
+      "notes": "Built Shatter - draw-to-cut polygon splitting, ~200 lines, Gemini: 5/10"
+    },
+    {
+      "date": "2026-02-03T02:22:00",
+      "action": "build-ring",
+      "notes": "Built Ring - concentric ring rotation alignment, ~220 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-03T02:26:00",
+      "action": "build-tilt",
+      "notes": "Built Tilt - gravity-based sliding blocks, ~270 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-03T02:30:00",
+      "action": "build-fold",
+      "notes": "Built Fold - paper-folding pattern matching, ~250 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-03T02:34:00",
+      "action": "build-bridge",
+      "notes": "Built Bridge - Hashiwokakero island connection, ~310 lines, Gemini: 7/10"
     }
   ],
-  "lastRun": "2026-02-03T05:10:00Z",
+  "lastRun": "2026-02-03T07:35:00Z",
+  "nightlyStats": {
+    "gamesBuilt": 8,
+    "gamesAttempted": 8,
+    "conceptsGenerated": 10,
+    "totalLinesOfCode": 2130
+  },
   "config": {
     "platform": "flutter",
     "genre": "puzzle",

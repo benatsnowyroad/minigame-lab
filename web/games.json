@@ -1,32 +1,61 @@
 [
   {
-    "id": "flood_puzzle",
-    "title": "Flood Puzzle",
-    "genre": "Logic/Strategy",
-    "description": "Conquer the board, one color at a time. Expand your territory by flooding adjacent cells with matching colors.",
+    "id": "bounce",
+    "title": "Bounce",
+    "genre": "Prediction Puzzle  ",
+    "description": "Place deflectors, launch a ball, and watch your plan unfold.  ",
     "date": "2026-02-03",
-    "screenshot": "../projects/flood_puzzle/screenshots/game-start.jpg",
-    "playUrl": "../projects/flood_puzzle/build/web/index.html",
-    "research": "MARKET ANALYSIS (Feb 2026):\n\n• Block puzzles dominate charts (Block Blast 4.8★, Block Crush 4.8★)\n• Match-3 hybrids drive revenue (Royal Match, Candy Crush)\n• Sorting/organization games rising (Magic Sort, Hexa Sort)\n\nGAP IDENTIFIED:\n• Pure logic puzzles with minimal UI are underrepresented\n• Flood-fill mechanic is classic but not in current top charts\n• Procedural generation = infinite content, no level design needed\n\nWHY FLOOD:\n• Simplest to implement (no physics, no complex rules)\n• Triggers 'organizational satisfaction' like top performers\n• Works on any screen size, colorblind-friendly\n• Par scoring adds skill expression without complexity"
-  },
-  {
-    "id": "push_puzzle",
-    "title": "Push",
-    "genre": "Logic/Spatial",
-    "description": "You ARE the box. Push against walls to move. A mind-bending twist on classic Sokoban.",
-    "date": "2026-02-03",
-    "screenshot": "../projects/push_puzzle/screenshots/game-start.jpg",
-    "playUrl": "../projects/push_puzzle/build/web/index.html",
-    "research": "MARKET ANALYSIS:\n\n• Sokoban-style puzzles are proven but crowded\n• 'Inverse mechanics' are underexplored in mobile\n• Players seek novel twists on familiar concepts\n\nGAP IDENTIFIED:\n• Most push-puzzles: you push boxes\n• Novel twist: YOU are the thing being moved\n• Forces new spatial reasoning patterns\n\nWHY PUSH:\n• Immediately understandable premise\n• Surprising depth from simple rule change\n• Zero art assets needed\n• Hand-crafted levels enable tight design"
-  },
+    "screenshot": "../projects/bounce/screenshots/game-start.jpg",
+    "playUrl": "../projects/bounce/build/web/index.html"
+  }
+,
   {
     "id": "cascade",
     "title": "Cascade",
-    "genre": "Puzzle/Chain Reaction",
-    "description": "One drop starts the avalanche. Place blocks to trigger chain reactions and clear the board.",
+    "genre": "Puzzle/Chain Reaction  ",
+    "description": "One drop starts the avalanche.",
     "date": "2026-02-03",
     "screenshot": "../projects/cascade/screenshots/game-start.jpg",
-    "playUrl": "../projects/cascade/build/web/index.html",
-    "research": "MARKET ANALYSIS:\n\n• Match-3 is dominated by swap-to-match (Candy Crush, Royal Match)\n• Chain reaction games exist but are niche (Puyo Puyo)\n• 'Predict the cascade' mechanic is satisfying but rare\n\nGAP IDENTIFIED:\n• Most match games: many inputs per turn\n• Cascade: ONE input, watch the chain unfold\n• Combines puzzle-solving with prediction satisfaction\n\nWHY CASCADE:\n• Single-tap simplicity with deep strategy\n• Extremely satisfying chain reactions\n• Clear win condition (empty board)\n• Easy to create difficulty progression"
+    "playUrl": "../projects/cascade/build/web/index.html"
+  }
+,
+  {
+    "id": "flood_puzzle",
+    "title": "Flood Puzzle",
+    "genre": "Logic/Strategy Puzzle  ",
+    "description": "Conquer the board, one color at a time.",
+    "date": "2026-02-03",
+    "screenshot": "../projects/flood_puzzle/screenshots/game-start.jpg",
+    "playUrl": "../projects/flood_puzzle/build/web/index.html"
+  }
+,
+  {
+    "id": "orbit",
+    "title": "Orbit",
+    "genre": "Timing Puzzle  ",
+    "description": "Launch satellites between planets in this minimalist orbital mechanics puzzler.  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/orbit/screenshots/game-start.jpg",
+    "playUrl": "../projects/orbit/build/web/index.html"
+  }
+,
+  {
+    "id": "push_puzzle",
+    "title": "Push",
+    "genre": "Logic/Spatial Puzzle  ",
+    "description": "Can't push without something to push against.",
+    "date": "2026-02-03",
+    "screenshot": "../projects/push_puzzle/screenshots/game-start.jpg",
+    "playUrl": "../projects/push_puzzle/build/web/index.html"
+  }
+,
+  {
+    "id": "trace",
+    "title": "Trace",
+    "genre": "Path-Drawing Puzzle  ",
+    "description": "Draw a single path through every cell in this minimalist logic puzzle.  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/trace/screenshots/game-start.jpg",
+    "playUrl": "../projects/trace/build/web/index.html"
   }
 ]
