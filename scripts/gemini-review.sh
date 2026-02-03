@@ -5,6 +5,12 @@
 
 set -e
 
+# Source .env if it exists (for cron environment)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$SCRIPT_DIR/../.env" ]; then
+  export $(grep -v '^#' "$SCRIPT_DIR/../.env" | xargs)
+fi
+
 TARGET="$1"
 REVIEW_TYPE="${2:-code}"
 

@@ -16,3 +16,4 @@
 
 # Keep docs/ (our deploy folder)
 !docs/
+.env
