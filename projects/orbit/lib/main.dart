@@ -25,10 +25,12 @@ class Satellite {
   Offset pos;
   Offset velocity;
   Planet? orbiting;
+  Planet? justReleased; // immunity from immediate recapture
   double orbitAngle = 0;
   double orbitSpeed = 2.5;
   List<Offset> trail = [];
   bool captured = false;
+  double releaseCooldown = 0;
   
   Satellite(this.pos, this.velocity);
   
@@ -42,11 +44,23 @@ class Satellite {
   }
   
   void release() {
+    justReleased = orbiting;
+    releaseCooldown = 0.5; // 0.5 second immunity
+    // Boost velocity on release for cleaner escape
+    velocity = velocity * 3.0;
     orbiting = null;
   }
   
   void updatePhysics(List<Planet> planets, double dt) {
     if (orbiting != null) return;
+    
+    // Decrease release cooldown
+    if (releaseCooldown > 0) {
+      releaseCooldown -= dt;
+      if (releaseCooldown <= 0) {
+        justReleased = null;
+      }
+    }
     
     const g = 8000.0;
     Offset accel = Offset.zero;
@@ -56,8 +70,8 @@ class Satellite {
       final dist = dir.distance.clamp(50.0, 1000.0);
       accel += dir / dist * (g * p.radius / (dist * dist));
       
-      // Check capture
-      if (dist < p.radius + 20 && velocity.distance < 200) {
+      // Check capture (skip if we just released from this planet)
+      if (dist < p.radius + 20 && velocity.distance < 250 && p != justReleased) {
         orbiting = p;
         orbitAngle = atan2(pos.dy - p.pos.dy, pos.dx - p.pos.dx);
         captured = true;
