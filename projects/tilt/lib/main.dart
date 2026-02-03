@@ -185,6 +185,7 @@ class _TiltGameState extends State<TiltGame> {
             ),
             Expanded(
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
                 onHorizontalDragEnd: (d) {
                   if (d.velocity.pixelsPerSecond.dx.abs() > 100) {
                     _tilt(0, d.velocity.pixelsPerSecond.dx > 0 ? 1 : -1);

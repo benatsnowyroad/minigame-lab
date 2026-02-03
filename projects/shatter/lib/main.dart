@@ -180,6 +180,7 @@ class _ShatterGameState extends State<ShatterGame> {
                 builder: (context, constraints) {
                   final size = Size(constraints.maxWidth, constraints.maxHeight);
                   return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onPanStart: (d) => _onPanStart(d, size),
                     onPanUpdate: (d) => _onPanUpdate(d, size),
                     onPanEnd: (d) => _onPanEnd(d, size),

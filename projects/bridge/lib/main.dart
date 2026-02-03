@@ -210,6 +210,7 @@ class _BridgeGameState extends State<BridgeGame> {
                 builder: (context, constraints) {
                   final size = Size(constraints.maxWidth, constraints.maxHeight);
                   return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTapDown: (d) {
                       final pos = d.localPosition;
                       for (var island in islands) {

@@ -203,7 +203,8 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       }
       
       return GestureDetector(
-        onTap: _onTap,
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _onTap(),
         child: CustomPaint(
           painter: GamePainter(
             level: screenSize != null ? level : null,

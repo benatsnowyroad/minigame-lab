@@ -106,6 +106,7 @@ class _RingGameState extends State<RingGame> with SingleTickerProviderStateMixin
                     builder: (context, constraints) {
                       final size = constraints.maxWidth;
                       return GestureDetector(
+                        behavior: HitTestBehavior.opaque,
                         onTapDown: (d) => _handleTap(d.localPosition, size),
                         onHorizontalDragEnd: (d) => _handleSwipe(d.velocity.pixelsPerSecond.dx),
                         child: CustomPaint(

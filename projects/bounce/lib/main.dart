@@ -259,6 +259,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       cellSize = min(constraints.maxWidth / (level.cols + 1), constraints.maxHeight / (level.rows + 3));
       
       return GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTapUp: (d) {
           final pos = d.localPosition;
           

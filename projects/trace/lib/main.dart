@@ -191,6 +191,7 @@ class _GameScreenState extends State<GameScreen> {
       
       return Center(
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onPanStart: (d) => isDragging = true,
           onPanUpdate: (d) {
             if (isDragging) {
