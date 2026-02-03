@@ -50,10 +50,17 @@ Autonomous game ideation, validation, and development using OpenClaw + Claude Co
 - Run `./scripts/update-landing.sh` to regenerate games.json
 - Landing page auto-updates with new games
 
-### Phase 8: Notify
+### Phase 8: Deploy
+- Run `./scripts/deploy.sh` to:
+  - Copy builds to `docs/`
+  - Fix base-href for relative paths
+  - Git commit and push
+- Cloudflare Pages auto-deploys on push (~1 min)
+
+### Phase 9: Notify
 - Update `state.json` to complete
-- Send iMessage with summary + screenshot
-- Include link: `http://localhost:9000/web/index.html`
+- Send Telegram message with summary
+- Include link to live site
 
 ---
 
