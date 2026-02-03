@@ -27,7 +27,7 @@ class Satellite {
   Planet? orbiting;
   Planet? justReleased; // immunity from immediate recapture
   double orbitAngle = 0;
-  double orbitSpeed = 2.5;
+  double orbitSpeed = 1.5; // Slower orbit for easier timing
   List<Offset> trail = [];
   bool captured = false;
   double releaseCooldown = 0;
@@ -45,9 +45,9 @@ class Satellite {
   
   void release() {
     justReleased = orbiting;
-    releaseCooldown = 0.5; // 0.5 second immunity
-    // Boost velocity on release for cleaner escape
-    velocity = velocity * 3.0;
+    releaseCooldown = 0.5; // immunity period
+    // Strong boost to actually escape the gravity well
+    velocity = velocity * 4.0;
     orbiting = null;
   }
   
@@ -66,12 +66,16 @@ class Satellite {
     Offset accel = Offset.zero;
     
     for (final p in planets) {
+      // Skip gravity from planet we just released (makes escape easier)
+      if (p == justReleased) continue;
+      
       final dir = p.pos - pos;
-      final dist = dir.distance.clamp(50.0, 1000.0);
+      final dist = dir.distance.clamp(40.0, 1000.0);
       accel += dir / dist * (g * p.radius / (dist * dist));
       
       // Check capture (skip if we just released from this planet)
-      if (dist < p.radius + 20 && velocity.distance < 250 && p != justReleased) {
+      // Larger capture zone and higher velocity threshold = easier to catch
+      if (dist < p.radius + 50 && velocity.distance < 500 && p != justReleased) {
         orbiting = p;
         orbitAngle = atan2(pos.dy - p.pos.dy, pos.dx - p.pos.dx);
         captured = true;
@@ -96,8 +100,28 @@ class Level {
   Level(this.planets, this.startPlanetIdx, this.targetPlanetIdx, this.par);
   
   static Level generate(int levelNum, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+    
+    // Level 1: Tutorial - HUGE target, can't miss
+    if (levelNum == 1) {
+      return Level([
+        Planet(Offset(cx, cy + 60), 25, Colors.blue),
+        Planet(Offset(cx, cy - 80), 60, Colors.purple, isTarget: true), // BIG target!
+      ], 0, 1, 3);
+    }
+    
+    // Level 2: Slight offset - need to aim
+    if (levelNum == 2) {
+      return Level([
+        Planet(Offset(cx - 50, cy + 100), 28, Colors.blue),
+        Planet(Offset(cx + 80, cy - 120), 32, Colors.orange, isTarget: true),
+      ], 0, 1, 2);
+    }
+    
+    // Level 3+: Random generation
     final rng = Random(levelNum * 42);
-    final numPlanets = 2 + (levelNum ~/ 2).clamp(0, 3);
+    final numPlanets = 2 + ((levelNum - 2) ~/ 2).clamp(0, 3);
     final planets = <Planet>[];
     final colors = [Colors.blue, Colors.purple, Colors.orange, Colors.cyan, Colors.pink];
     
@@ -296,6 +320,30 @@ class GamePainter extends CustomPainter {
     canvas.drawCircle(satellite!.pos, 12, Paint()
       ..color = Colors.white.withAlpha(60)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6));
+    
+    // Draw trajectory preview arrow when orbiting
+    if (satellite!.orbiting != null && satellite!.velocity.distance > 0) {
+      final velLen = satellite!.velocity.distance;
+      final velNorm = satellite!.velocity / velLen;
+      final arrowEnd = satellite!.pos + velNorm * 80; // Arrow length
+      
+      // Arrow line
+      canvas.drawLine(satellite!.pos, arrowEnd, Paint()
+        ..color = Colors.yellow.withAlpha(150)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round);
+      
+      // Arrow head
+      final perpDir = Offset(-velNorm.dy, velNorm.dx);
+      final arrowSize = 12.0;
+      final headBase = arrowEnd - velNorm * arrowSize;
+      final headPath = Path()
+        ..moveTo(arrowEnd.dx, arrowEnd.dy)
+        ..lineTo((headBase + perpDir * arrowSize / 2).dx, (headBase + perpDir * arrowSize / 2).dy)
+        ..lineTo((headBase - perpDir * arrowSize / 2).dx, (headBase - perpDir * arrowSize / 2).dy)
+        ..close();
+      canvas.drawPath(headPath, Paint()..color = Colors.yellow.withAlpha(150));
+    }
     
     // UI
     final textPainter = TextPainter(textDirection: TextDirection.ltr);
