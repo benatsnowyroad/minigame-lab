@@ -34,10 +34,14 @@ Autonomous game ideation, validation, and development using OpenClaw + Claude Co
 
 ### Phase 5: Test & Review (~5 min)
 - Serve web build locally
-- **Take screenshot:** Must use host browser or CLI tool (sandboxed browser can't reach localhost)
-  - Option A: `screencapture` on macOS after opening in Safari
-  - Option B: Use Puppeteer/Playwright CLI if available
-  - Option C: Let landing page fallback gradient show (images optional)
+- **Take screenshot with Puppeteer:**
+  ```bash
+  # Start local server, take screenshot, stop server
+  python3 -m http.server 9002 --directory docs &
+  sleep 2
+  node scripts/take-screenshot.js <game_name> "http://localhost:9002/games/<game_name>/index.html"
+  pkill -f "python3 -m http.server 9002"
+  ```
 - Verify visual correctness
 - **Run Gemini code review:** `./scripts/gemini-review.sh projects/<game_name>/lib/ code`
 - Log review score and issues to `projects/<game_name>/REVIEW.md`
