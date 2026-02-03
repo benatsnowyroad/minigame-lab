@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniGame Lab</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 60px; }
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .subtitle { color: #888; font-size: 1.1rem; }
+    .stats { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 2.5rem; font-weight: 700; color: #667eea; }
+    .stat-label { color: #666; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .game-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .game-screenshot {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .game-content { padding: 24px; }
+    .game-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; }
+    .game-genre {
+      display: inline-block;
+      background: rgba(102, 126, 234, 0.2);
+      color: #667eea;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .game-description { color: #999; font-size: 0.95rem; line-height: 1.6; margin-bottom: 12px; }
+    .research-link {
+      display: inline-block;
+      color: #667eea;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .research-link:hover { color: #764ba2; text-decoration: underline; }
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .game-date { color: #666; font-size: 0.85rem; }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .play-btn:hover { opacity: 0.9; }
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal-content {
+      background: #1a1a2e;
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .modal-content h2 { margin-bottom: 20px; color: #fff; }
+    .modal-content pre { color: #ccc; line-height: 1.8; white-space: pre-wrap; font-family: inherit; }
+    .modal-content button {
+      margin-top: 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #555;
+      font-size: 0.9rem;
+    }
+    footer a { color: #667eea; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎮 MiniGame Lab</h1>
+      <p class="subtitle">Autonomous game generation powered by AI</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="game-count">3</div>
+          <div class="stat-label">Games Created</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="days-active">1</div>
+          <div class="stat-label">Days Active</div>
+        </div>
+      </div>
+    </header>
+    
+    <main class="games-grid" id="games-grid"></main>
+    
+    <footer>
+      <p>Built with <a href="https://github.com/openclaw/openclaw">OpenClaw</a> + Claude Code</p>
+      <p style="margin-top: 8px;">Games generated nightly at 2am ET</p>
+    </footer>
+  </div>
+  
+  <div id="modal-container"></div>
+  
+  <script>
+    const games = [
+      {
+        id: "flood_puzzle",
+        title: "Flood Puzzle",
+        genre: "Logic/Strategy",
+        description: "Conquer the board, one color at a time. Expand your territory by flooding adjacent cells.",
+        date: "2026-02-03",
+        screenshot: "./screenshots/game-start.jpg",
+        playUrl: "./games/flood_puzzle/index.html",
+        research: "MARKET ANALYSIS (Feb 2026):\n\n• Block puzzles dominate charts (Block Blast 4.8★)\n• Match-3 hybrids drive revenue (Royal Match)\n• Sorting games rising (Magic Sort, Hexa Sort)\n\nGAP IDENTIFIED:\n• Pure logic puzzles underrepresented\n• Flood-fill mechanic not in current top charts\n• Procedural = infinite content\n\nWHY FLOOD:\n• Simplest to implement\n• Triggers organizational satisfaction\n• Colorblind-friendly\n• Par scoring adds depth"
+      },
+      {
+        id: "push_puzzle",
+        title: "Push",
+        genre: "Logic/Spatial",
+        description: "You ARE the box. Push against walls to move. A mind-bending twist on Sokoban.",
+        date: "2026-02-03",
+        screenshot: "./screenshots/game-start-push.jpg",
+        playUrl: "./games/push_puzzle/index.html",
+        research: "MARKET ANALYSIS:\n\n• Sokoban-style puzzles proven but crowded\n• Inverse mechanics underexplored\n• Players seek novel twists\n\nGAP IDENTIFIED:\n• Most push-puzzles: you push boxes\n• Novel: YOU are the thing moved\n• Forces new spatial reasoning\n\nWHY PUSH:\n• Immediately understandable\n• Surprising depth from simple change\n• Zero art assets needed"
+      },
+      {
+        id: "cascade",
+        title: "Cascade",
+        genre: "Chain Reaction",
+        description: "One drop starts the avalanche. Place blocks to trigger chain reactions.",
+        date: "2026-02-03",
+        screenshot: "./screenshots/game-start-cascade.jpg",
+        playUrl: "./games/cascade/index.html",
+        research: "MARKET ANALYSIS:\n\n• Match-3 dominated by swap-to-match\n• Chain reaction games are niche\n• Predict the cascade is satisfying\n\nGAP IDENTIFIED:\n• Most match games: many inputs/turn\n• Cascade: ONE input, watch chain unfold\n• Combines puzzle with prediction\n\nWHY CASCADE:\n• Single-tap simplicity\n• Extremely satisfying chains\n• Clear win condition"
+      }
+    ];
+
+    function showResearch(gameId) {
+      const game = games.find(g => g.id === gameId);
+      if (!game) return;
+      
+      const container = document.getElementById('modal-container');
+      container.innerHTML = '<div class="modal" onclick="closeModal(event)"><div class="modal-content" onclick="event.stopPropagation()"><h2>📊 Why ' + game.title + '?</h2><pre>' + game.research + '</pre><button onclick="closeModal()">Close</button></div></div>';
+    }
+    
+    function closeModal(e) {
+      if (!e || e.target.classList.contains('modal')) {
+        document.getElementById('modal-container').innerHTML = '';
+      }
+    }
+
+    function renderGames() {
+      const grid = document.getElementById('games-grid');
+      document.getElementById('game-count').textContent = games.length;
+      
+      grid.innerHTML = games.map(game => 
+        '<article class="game-card">' +
+          '<img src="' + game.screenshot + '" alt="' + game.title + '" class="game-screenshot" onerror="this.style.background=\'linear-gradient(135deg, #667eea 0%, #764ba2 100%)\'">' +
+          '<div class="game-content">' +
+            '<h2 class="game-title">' + game.title + '</h2>' +
+            '<span class="game-genre">' + game.genre + '</span>' +
+            '<p class="game-description">' + game.description + '</p>' +
+            '<span class="research-link" onclick="showResearch(\'' + game.id + '\')">📊 Why this game?</span>' +
+            '<div class="game-meta">' +
+              '<span class="game-date">Created ' + game.date + '</span>' +
+              '<a href="' + game.playUrl + '" class="play-btn" target="_blank">▶ Play Now</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      ).join('');
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>

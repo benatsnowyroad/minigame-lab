@@ -1,0 +1,21 @@
+{
+  "nightlyGoal": 2,
+  "maxGamesPerRun": 3,
+  "platform": "flutter",
+  "buildTarget": "web",
+  "genre": "puzzle",
+  "constraints": {
+    "maxComplexity": "minimal",
+    "maxLinesOfCode": 500,
+    "assetsAllowed": "geometric-only"
+  },
+  "notifications": {
+    "channel": "imessage",
+    "onComplete": true,
+    "onError": true
+  },
+  "schedule": {
+    "preferredHour": 2,
+    "timezone": "America/Detroit"
+  }
+}
