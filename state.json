@@ -1,6 +1,6 @@
 {
   "phase": "complete",
-  "currentProject": "bridge",
+  "currentProject": "slide",
   "history": [
     {
       "date": "2026-02-03",
@@ -76,14 +76,44 @@
       "date": "2026-02-03T02:34:00",
       "action": "build-bridge",
       "notes": "Built Bridge - Hashiwokakero island connection, ~310 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-04T02:00:00",
+      "action": "nightly-run-feb04",
+      "notes": "Night pipeline: Generated 5 concepts (Tower, Chain, Reflex, Slide, Swap)"
+    },
+    {
+      "date": "2026-02-04T02:02:00",
+      "action": "gemini-concept-review",
+      "notes": "Gemini reviewed concepts. Recommended: Tower, Reflex, Slide"
+    },
+    {
+      "date": "2026-02-04T02:04:00",
+      "action": "build-tower",
+      "notes": "Built Tower - stacking blocks physics, ~130 lines, Gemini: 6/10"
+    },
+    {
+      "date": "2026-02-04T02:05:00",
+      "action": "build-reflex",
+      "notes": "Built Reflex - timing ring indicator game, ~217 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-04T02:06:00",
+      "action": "build-slide",
+      "notes": "Built Slide - ice block Sokoban variant, ~367 lines, Gemini: 7/10"
+    },
+    {
+      "date": "2026-02-04T02:07:00",
+      "action": "deploy",
+      "notes": "Deployed all 3 games to Cloudflare Pages via GitHub"
     }
   ],
-  "lastRun": "2026-02-03T07:35:00Z",
+  "lastRun": "2026-02-04T07:07:00Z",
   "nightlyStats": {
-    "gamesBuilt": 8,
-    "gamesAttempted": 8,
-    "conceptsGenerated": 10,
-    "totalLinesOfCode": 2130
+    "gamesBuilt": 11,
+    "gamesAttempted": 11,
+    "conceptsGenerated": 15,
+    "totalLinesOfCode": 2844
   },
   "config": {
     "platform": "flutter",
