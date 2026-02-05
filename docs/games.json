@@ -1,5 +1,14 @@
 [
   {
+    "id": "pulse",
+    "title": "Pulse",
+    "genre": "Timing / Action",
+    "description": "Tap expanding circles at the perfect moment — not too early, not too late",
+    "date": "2026-02-05",
+    "screenshot": "screenshots/game-start-pulse.jpg",
+    "playUrl": "games/pulse/index.html"
+  },
+  {
     "id": "reflex",
     "title": "Reflex",
     "genre": "Action-Puzzle / Timing  ",
