@@ -1,5 +1,32 @@
 [
   {
+    "id": "reflex",
+    "title": "Reflex",
+    "genre": "Action-Puzzle / Timing  ",
+    "description": "Tap when the rotating indicator aligns with target zones  ",
+    "date": "2026-02-04",
+    "screenshot": "screenshots/game-start-reflex.jpg",
+    "playUrl": "games/reflex/index.html"
+  },
+  {
+    "id": "slide",
+    "title": "Slide",
+    "genre": "Classic-Puzzle / Sokoban Variant  ",
+    "description": "Slide blocks on ice to get the target block to the goal  ",
+    "date": "2026-02-04",
+    "screenshot": "screenshots/game-start-slide.jpg",
+    "playUrl": "games/slide/index.html"
+  },
+  {
+    "id": "tower",
+    "title": "Tower",
+    "genre": "Physics-Puzzle / Action  ",
+    "description": "Stack falling blocks to build the tallest tower possible  ",
+    "date": "2026-02-04",
+    "screenshot": "screenshots/game-start-tower.jpg",
+    "playUrl": "games/tower/index.html"
+  },
+  {
     "id": "bounce",
     "title": "Bounce",
     "genre": "Prediction Puzzle  ",
@@ -63,15 +90,6 @@
     "playUrl": "games/push_puzzle/index.html"
   },
   {
-    "id": "reflex",
-    "title": "Reflex",
-    "genre": "Action-Puzzle / Timing  ",
-    "description": "Tap when the rotating indicator aligns with target zones  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-reflex.jpg",
-    "playUrl": "games/reflex/index.html"
-  },
-  {
     "id": "ring",
     "title": "Ring",
     "genre": "Rotation Puzzle  ",
@@ -90,15 +108,6 @@
     "playUrl": "games/shatter/index.html"
   },
   {
-    "id": "slide",
-    "title": "Slide",
-    "genre": "Classic-Puzzle / Sokoban Variant  ",
-    "description": "Slide blocks on ice to get the target block to the goal  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-slide.jpg",
-    "playUrl": "games/slide/index.html"
-  },
-  {
     "id": "tilt",
     "title": "Tilt",
     "genre": "Sliding Block Puzzle  ",
@@ -106,15 +115,6 @@
     "date": "2026-02-03",
     "screenshot": "screenshots/game-start-tilt.jpg",
     "playUrl": "games/tilt/index.html"
-  },
-  {
-    "id": "tower",
-    "title": "Tower",
-    "genre": "Physics-Puzzle / Action  ",
-    "description": "Stack falling blocks to build the tallest tower possible  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-tower.jpg",
-    "playUrl": "games/tower/index.html"
   },
   {
     "id": "trace",

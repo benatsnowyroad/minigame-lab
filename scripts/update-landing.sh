@@ -1,22 +1,20 @@
 #!/bin/bash
 # Regenerates the landing page with current games
+# Output paths are for docs/ structure: screenshots/game-start-{id}.jpg, games/{id}/index.html
 
 BASE_DIR="$HOME/Development/MobileGameExploration"
 PROJECTS_DIR="$BASE_DIR/projects"
-WEB_DIR="$BASE_DIR/web"
-OUTPUT="$WEB_DIR/games.json"
+DOCS_DIR="$BASE_DIR/docs"
+OUTPUT="$DOCS_DIR/games.json"
+TMP_FILE=$(mktemp)
 
 echo "Scanning projects directory..."
 
-# Build JSON array of games
-echo "[" > "$OUTPUT"
-
-first=true
+# Build JSON entries (one per line for sorting)
 for dir in "$PROJECTS_DIR"/*/; do
   if [ -d "$dir" ]; then
     name=$(basename "$dir")
     pitch_file="$dir/docs/PITCH.md"
-    screenshot="$dir/screenshots/game-start.jpg"
     
     # Extract info from PITCH.md if it exists
     if [ -f "$pitch_file" ]; then
@@ -29,30 +27,20 @@ for dir in "$PROJECTS_DIR"/*/; do
       
       # Check if web build exists
       if [ -d "$dir/build/web" ]; then
-        if [ "$first" = true ]; then
-          first=false
-        else
-          echo "," >> "$OUTPUT"
-        fi
-        
-        cat >> "$OUTPUT" << EOF
-  {
-    "id": "$name",
-    "title": "$title",
-    "genre": "$genre",
-    "description": "$oneliner",
-    "date": "$date",
-    "screenshot": "../projects/$name/screenshots/game-start.jpg",
-    "playUrl": "../projects/$name/build/web/index.html"
-  }
-EOF
-        echo "  Added: $title"
+        # Output as JSON line with date prefix for sorting (will strip later)
+        echo "${date}|{\"id\":\"$name\",\"title\":\"$title\",\"genre\":\"$genre\",\"description\":\"$oneliner\",\"date\":\"$date\",\"screenshot\":\"screenshots/game-start-$name.jpg\",\"playUrl\":\"games/$name/index.html\"}" >> "$TMP_FILE"
+        echo "  Added: $title ($date)"
       fi
     fi
   fi
 done
 
+# Sort by date descending, strip date prefix, and build final JSON
+echo "[" > "$OUTPUT"
+sort -t'|' -k1 -r "$TMP_FILE" | cut -d'|' -f2 | paste -sd ',' - | sed 's/},{/},\n  {/g' | sed 's/^/  /' >> "$OUTPUT"
 echo "]" >> "$OUTPUT"
 
-echo "Generated $OUTPUT"
-echo "Done! Serve with: cd $WEB_DIR && python3 -m http.server 8080"
+rm -f "$TMP_FILE"
+
+echo "Generated $OUTPUT (sorted by date, newest first)"
+echo "Done! Serve with: cd $DOCS_DIR && python3 -m http.server 8080"
