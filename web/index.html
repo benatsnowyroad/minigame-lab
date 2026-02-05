@@ -299,118 +299,19 @@
   <div id="modal-container"></div>
   
   <script>
-    const games = [
-      {
-        id: "flood_puzzle",
-        title: "Flood Puzzle",
-        genre: "Logic/Strategy",
-        description: "Conquer the board, one color at a time. Expand your territory by flooding adjacent cells.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-flood_puzzle.jpg",
-        playUrl: "games/flood_puzzle/index.html",
-        research: "MARKET ANALYSIS (Feb 2026):\n\n• Block puzzles dominate charts (Block Blast 4.8★)\n• Match-3 hybrids drive revenue (Royal Match)\n• Sorting games rising (Magic Sort, Hexa Sort)\n\nGAP IDENTIFIED:\n• Pure logic puzzles underrepresented\n• Flood-fill mechanic not in current top charts\n• Procedural = infinite content\n\nWHY FLOOD:\n• Simplest to implement\n• Triggers organizational satisfaction\n• Colorblind-friendly\n• Par scoring adds depth"
-      },
-      {
-        id: "push_puzzle",
-        title: "Push",
-        genre: "Logic/Spatial",
-        description: "You ARE the box. Push against walls to move. A mind-bending twist on Sokoban.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-push_puzzle.jpg",
-        playUrl: "games/push_puzzle/index.html",
-        research: "MARKET ANALYSIS:\n\n• Sokoban-style puzzles proven but crowded\n• Inverse mechanics underexplored\n• Players seek novel twists\n\nGAP IDENTIFIED:\n• Most push-puzzles: you push boxes\n• Novel: YOU are the thing moved\n• Forces new spatial reasoning\n\nWHY PUSH:\n• Immediately understandable\n• Surprising depth from simple change\n• Zero art assets needed"
-      },
-      {
-        id: "cascade",
-        title: "Cascade",
-        genre: "Chain Reaction",
-        description: "One drop starts the avalanche. Place blocks to trigger chain reactions.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-cascade.jpg",
-        playUrl: "games/cascade/index.html",
-        research: "MARKET ANALYSIS:\n\n• Match-3 dominated by swap-to-match\n• Chain reaction games are niche\n• Predict the cascade is satisfying\n\nGAP IDENTIFIED:\n• Most match games: many inputs/turn\n• Cascade: ONE input, watch chain unfold\n• Combines puzzle with prediction\n\nWHY CASCADE:\n• Single-tap simplicity\n• Extremely satisfying chains\n• Clear win condition"
-      },
-      {
-        id: "orbit",
-        title: "Orbit",
-        genre: "Timing/Action",
-        description: "Release satellites at the perfect moment to hop between planetary orbits.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-orbit.jpg",
-        playUrl: "games/orbit/index.html",
-        research: "MARKET ANALYSIS:\n\n• Timing games are evergreen (Flappy Bird legacy)\n• Space themes visually appealing with minimal art\n• One-tap mechanics = high accessibility\n\nGAP IDENTIFIED:\n• Most timing games: avoid obstacles\n• Orbit: chase targets via orbital transfers\n• Physics-based but forgiving\n\nWHY ORBIT:\n• Satisfying 'gravity slingshot' feel\n• Beautiful with just circles and glow\n• Easy to learn, hard to master"
-      },
-      {
-        id: "trace",
-        title: "Trace",
-        genre: "Path Drawing",
-        description: "Draw a path that visits every cell exactly once. Simple rules, tricky solutions.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-trace.jpg",
-        playUrl: "games/trace/index.html",
-        research: "MARKET ANALYSIS:\n\n• Hamiltonian path puzzles are proven (Flow Free)\n• Drawing interaction feels natural on mobile\n• Level generation is straightforward\n\nGAP IDENTIFIED:\n• Most path games: connect matching colors\n• Trace: pure topology puzzle\n• No color matching, just coverage\n\nWHY TRACE:\n• Ultra-minimal rules\n• Procedural generation easy\n• Tap or drag input"
-      },
-      {
-        id: "bounce",
-        title: "Bounce",
-        genre: "Prediction/Strategy",
-        description: "Place deflectors, launch the ball, hit all targets. Plan your ricochets.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-bounce.jpg",
-        playUrl: "games/bounce/index.html",
-        research: "MARKET ANALYSIS:\n\n• 'Plan then execute' games are engaging (Bridge Constructor)\n• Billiards/reflection puzzles have niche appeal\n• Prediction = satisfying 'aha!' moments\n\nGAP IDENTIFIED:\n• Most reflection puzzles: lasers/light\n• Bounce: physical ball with momentum\n• Setup phase + action phase\n\nWHY BOUNCE:\n• Combines puzzle and action\n• Visually satisfying ricochets\n• Clear success/failure"
-      },
-      {
-        id: "shatter",
-        title: "Shatter",
-        genre: "Drawing/Destruction",
-        description: "Draw cuts to split polygons into the required number of pieces. Precision slicing.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-shatter.jpg",
-        playUrl: "games/shatter/index.html",
-        research: "MARKET ANALYSIS:\n\n• Slice-and-dice games have proven appeal (Fruit Ninja legacy)\n• Geometric destruction is satisfying\n• Drawing input is intuitive\n\nGAP IDENTIFIED:\n• Most slice games: reaction-based\n• Shatter: puzzle-based splitting\n• Plan your cuts strategically\n\nWHY SHATTER:\n• Visceral satisfaction\n• Simple geometry, complex outcomes\n• Gemini Score: 5/10 (edge cases)"
-      },
-      {
-        id: "ring",
-        title: "Ring",
-        genre: "Rotation Puzzle",
-        description: "Rotate concentric rings to align colors or patterns. Hypnotic and challenging.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-ring.jpg",
-        playUrl: "games/ring/index.html",
-        research: "MARKET ANALYSIS:\n\n• Rotation puzzles are timeless (Rubik's cube descendants)\n• Concentric mechanics less explored\n• Meditative gameplay appeals to casual market\n\nGAP IDENTIFIED:\n• Most rotation puzzles: 3D or grid-based\n• Ring: 2D concentric circles\n• Focus on pattern alignment\n\nWHY RING:\n• Unique visual style\n• Simple controls, deep strategy\n• Gemini Score: 7/10"
-      },
-      {
-        id: "tilt",
-        title: "Tilt",
-        genre: "Sliding Puzzle",
-        description: "Swipe to slide all blocks at once. Guide them to their matching goals.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-tilt.jpg",
-        playUrl: "games/tilt/index.html",
-        research: "MARKET ANALYSIS:\n\n• Tilt/ice puzzles proven in Pokemon and puzzle apps\n• Simultaneous movement creates unique challenges\n• Simple input, complex outcomes\n\nGAP IDENTIFIED:\n• Most sliding puzzles: move one piece\n• Tilt: everything moves together\n• Environmental obstacles key\n\nWHY TILT:\n• Intuitive swipe controls\n• Emergent complexity\n• Gemini Score: 7/10"
-      },
-      {
-        id: "fold",
-        title: "Fold",
-        genre: "Origami Puzzle",
-        description: "Fold the paper to match the target pattern. Think in layers.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-fold.jpg",
-        playUrl: "games/fold/index.html",
-        research: "MARKET ANALYSIS:\n\n• Paper folding games are niche but beloved\n• Spatial reasoning is engaging\n• Unique mechanic in mobile space\n\nGAP IDENTIFIED:\n• Few pure origami puzzle games\n• Fold: simplified folding mechanics\n• Pattern matching goal\n\nWHY FOLD:\n• Novel interaction\n• Beautiful minimal aesthetic\n• Gemini Score: 7/10"
-      },
-      {
-        id: "bridge",
-        title: "Bridge",
-        genre: "Logic/Connection",
-        description: "Connect islands with bridges. Each island shows how many bridges it needs.",
-        date: "2026-02-03",
-        screenshot: "screenshots/game-start-bridge.jpg",
-        playUrl: "games/bridge/index.html",
-        research: "MARKET ANALYSIS:\n\n• Hashiwokakero (Bridges) is a classic pencil puzzle\n• Logic puzzles have dedicated audience\n• Clear rules, satisfying solutions\n\nGAP IDENTIFIED:\n• Classic puzzle, underrepresented in apps\n• Bridge: clean mobile implementation\n• Procedural generation possible\n\nWHY BRIDGE:\n• Proven puzzle format\n• Zero art required\n• Gemini Score: 7/10"
-      }
-    ];
+    let games = [];
+
+    // Fetch games data
+    fetch('games.json')
+      .then(response => response.json())
+      .then(data => {
+        games = data;
+        renderGames();
+      })
+      .catch(err => {
+        console.error('Failed to load games:', err);
+        document.getElementById('games-grid').innerHTML = '<p style="color: #ff6b6b;">Failed to load games. Please refresh.</p>';
+      });
 
     function showResearch(gameId) {
       const game = games.find(g => g.id === gameId);
@@ -447,7 +348,7 @@
       ).join('');
     }
 
-    renderGames();
+
   </script>
 </body>
 </html>

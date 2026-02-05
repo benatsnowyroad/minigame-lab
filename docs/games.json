@@ -1,0 +1,141 @@
+[
+  {
+    "id": "bounce",
+    "title": "Bounce",
+    "genre": "Prediction Puzzle  ",
+    "description": "Place deflectors, launch a ball, and watch your plan unfold.  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/bounce/screenshots/game-start.jpg",
+    "playUrl": "../projects/bounce/build/web/index.html"
+  }
+,
+  {
+    "id": "bridge",
+    "title": "Bridge",
+    "genre": "Logic/Connection Puzzle  ",
+    "description": "Connect numbered islands with the exact number of bridges required  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/bridge/screenshots/game-start.jpg",
+    "playUrl": "../projects/bridge/build/web/index.html"
+  }
+,
+  {
+    "id": "cascade",
+    "title": "Cascade",
+    "genre": "Puzzle/Chain Reaction  ",
+    "description": "One drop starts the avalanche.",
+    "date": "2026-02-03",
+    "screenshot": "../projects/cascade/screenshots/game-start.jpg",
+    "playUrl": "../projects/cascade/build/web/index.html"
+  }
+,
+  {
+    "id": "flood_puzzle",
+    "title": "Flood Puzzle",
+    "genre": "Logic/Strategy Puzzle  ",
+    "description": "Conquer the board, one color at a time.",
+    "date": "2026-02-03",
+    "screenshot": "../projects/flood_puzzle/screenshots/game-start.jpg",
+    "playUrl": "../projects/flood_puzzle/build/web/index.html"
+  }
+,
+  {
+    "id": "fold",
+    "title": "Fold",
+    "genre": "Paper Folding Puzzle  ",
+    "description": "Fold the paper to match the target pattern  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/fold/screenshots/game-start.jpg",
+    "playUrl": "../projects/fold/build/web/index.html"
+  }
+,
+  {
+    "id": "orbit",
+    "title": "Orbit",
+    "genre": "Timing Puzzle  ",
+    "description": "Launch satellites between planets in this minimalist orbital mechanics puzzler.  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/orbit/screenshots/game-start.jpg",
+    "playUrl": "../projects/orbit/build/web/index.html"
+  }
+,
+  {
+    "id": "push_puzzle",
+    "title": "Push",
+    "genre": "Logic/Spatial Puzzle  ",
+    "description": "Can't push without something to push against.",
+    "date": "2026-02-03",
+    "screenshot": "../projects/push_puzzle/screenshots/game-start.jpg",
+    "playUrl": "../projects/push_puzzle/build/web/index.html"
+  }
+,
+  {
+    "id": "reflex",
+    "title": "Reflex",
+    "genre": "Action-Puzzle / Timing  ",
+    "description": "Tap when the rotating indicator aligns with target zones  ",
+    "date": "2026-02-04",
+    "screenshot": "../projects/reflex/screenshots/game-start.jpg",
+    "playUrl": "../projects/reflex/build/web/index.html"
+  }
+,
+  {
+    "id": "ring",
+    "title": "Ring",
+    "genre": "Rotation Puzzle  ",
+    "description": "Rotate concentric rings to align all colored segments  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/ring/screenshots/game-start.jpg",
+    "playUrl": "../projects/ring/build/web/index.html"
+  }
+,
+  {
+    "id": "shatter",
+    "title": "Shatter",
+    "genre": "Drawing/Slicing Puzzle  ",
+    "description": "Draw cut lines to break shapes into the target number of pieces  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/shatter/screenshots/game-start.jpg",
+    "playUrl": "../projects/shatter/build/web/index.html"
+  }
+,
+  {
+    "id": "slide",
+    "title": "Slide",
+    "genre": "Classic-Puzzle / Sokoban Variant  ",
+    "description": "Slide blocks on ice to get the target block to the goal  ",
+    "date": "2026-02-04",
+    "screenshot": "../projects/slide/screenshots/game-start.jpg",
+    "playUrl": "../projects/slide/build/web/index.html"
+  }
+,
+  {
+    "id": "tilt",
+    "title": "Tilt",
+    "genre": "Sliding Block Puzzle  ",
+    "description": "Swipe to slide all blocks simultaneously - get each to its matching goal  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/tilt/screenshots/game-start.jpg",
+    "playUrl": "../projects/tilt/build/web/index.html"
+  }
+,
+  {
+    "id": "tower",
+    "title": "Tower",
+    "genre": "Physics-Puzzle / Action  ",
+    "description": "Stack falling blocks to build the tallest tower possible  ",
+    "date": "2026-02-04",
+    "screenshot": "../projects/tower/screenshots/game-start.jpg",
+    "playUrl": "../projects/tower/build/web/index.html"
+  }
+,
+  {
+    "id": "trace",
+    "title": "Trace",
+    "genre": "Path-Drawing Puzzle  ",
+    "description": "Draw a single path through every cell in this minimalist logic puzzle.  ",
+    "date": "2026-02-03",
+    "screenshot": "../projects/trace/screenshots/game-start.jpg",
+    "playUrl": "../projects/trace/build/web/index.html"
+  }
+]
