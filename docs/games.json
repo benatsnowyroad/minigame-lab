@@ -1,137 +1,19 @@
 [
-  {
-    "id": "pulse",
-    "title": "Pulse",
-    "genre": "Timing / Action",
-    "description": "Tap expanding circles at the perfect moment — not too early, not too late",
-    "date": "2026-02-05",
-    "screenshot": "screenshots/game-start-pulse.jpg",
-    "playUrl": "games/pulse/index.html"
-  },
-  {
-    "id": "reflex",
-    "title": "Reflex",
-    "genre": "Action-Puzzle / Timing  ",
-    "description": "Tap when the rotating indicator aligns with target zones  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-reflex.jpg",
-    "playUrl": "games/reflex/index.html"
-  },
-  {
-    "id": "slide",
-    "title": "Slide",
-    "genre": "Classic-Puzzle / Sokoban Variant  ",
-    "description": "Slide blocks on ice to get the target block to the goal  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-slide.jpg",
-    "playUrl": "games/slide/index.html"
-  },
-  {
-    "id": "tower",
-    "title": "Tower",
-    "genre": "Physics-Puzzle / Action  ",
-    "description": "Stack falling blocks to build the tallest tower possible  ",
-    "date": "2026-02-04",
-    "screenshot": "screenshots/game-start-tower.jpg",
-    "playUrl": "games/tower/index.html"
-  },
-  {
-    "id": "bounce",
-    "title": "Bounce",
-    "genre": "Prediction Puzzle  ",
-    "description": "Place deflectors, launch a ball, and watch your plan unfold.  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-bounce.jpg",
-    "playUrl": "games/bounce/index.html"
-  },
-  {
-    "id": "bridge",
-    "title": "Bridge",
-    "genre": "Logic/Connection Puzzle  ",
-    "description": "Connect numbered islands with the exact number of bridges required  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-bridge.jpg",
-    "playUrl": "games/bridge/index.html"
-  },
-  {
-    "id": "cascade",
-    "title": "Cascade",
-    "genre": "Puzzle/Chain Reaction  ",
-    "description": "One drop starts the avalanche.",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-cascade.jpg",
-    "playUrl": "games/cascade/index.html"
-  },
-  {
-    "id": "flood_puzzle",
-    "title": "Flood Puzzle",
-    "genre": "Logic/Strategy Puzzle  ",
-    "description": "Conquer the board, one color at a time.",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-flood_puzzle.jpg",
-    "playUrl": "games/flood_puzzle/index.html"
-  },
-  {
-    "id": "fold",
-    "title": "Fold",
-    "genre": "Paper Folding Puzzle  ",
-    "description": "Fold the paper to match the target pattern  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-fold.jpg",
-    "playUrl": "games/fold/index.html"
-  },
-  {
-    "id": "orbit",
-    "title": "Orbit",
-    "genre": "Timing Puzzle  ",
-    "description": "Launch satellites between planets in this minimalist orbital mechanics puzzler.  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-orbit.jpg",
-    "playUrl": "games/orbit/index.html"
-  },
-  {
-    "id": "push_puzzle",
-    "title": "Push",
-    "genre": "Logic/Spatial Puzzle  ",
-    "description": "Can't push without something to push against.",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-push_puzzle.jpg",
-    "playUrl": "games/push_puzzle/index.html"
-  },
-  {
-    "id": "ring",
-    "title": "Ring",
-    "genre": "Rotation Puzzle  ",
-    "description": "Rotate concentric rings to align all colored segments  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-ring.jpg",
-    "playUrl": "games/ring/index.html"
-  },
-  {
-    "id": "shatter",
-    "title": "Shatter",
-    "genre": "Drawing/Slicing Puzzle  ",
-    "description": "Draw cut lines to break shapes into the target number of pieces  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-shatter.jpg",
-    "playUrl": "games/shatter/index.html"
-  },
-  {
-    "id": "tilt",
-    "title": "Tilt",
-    "genre": "Sliding Block Puzzle  ",
-    "description": "Swipe to slide all blocks simultaneously - get each to its matching goal  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-tilt.jpg",
-    "playUrl": "games/tilt/index.html"
-  },
-  {
-    "id": "trace",
-    "title": "Trace",
-    "genre": "Path-Drawing Puzzle  ",
-    "description": "Draw a single path through every cell in this minimalist logic puzzle.  ",
-    "date": "2026-02-03",
-    "screenshot": "screenshots/game-start-trace.jpg",
-    "playUrl": "games/trace/index.html"
-  }
+  {"id":"sync_game","title":"Sync","genre":"Timing/Action Puzzle  ","description":"Tap when pulsing circles align in perfect synchronization.  ","date":"2026-02-05","screenshot":"screenshots/game-start-sync_game.jpg","playUrl":"games/sync_game/index.html"},
+    {"id":"link_game","title":"Link","genre":"Graph/Connection Puzzle  ","description":"Connect nodes to match the target pattern - a topological brain teaser.  ","date":"2026-02-05","screenshot":"screenshots/game-start-link_game.jpg","playUrl":"games/link_game/index.html"},
+    {"id":"drop_game","title":"Drop","genre":"Falling Block Puzzle  ","description":"Guide falling shapes into matching slots before they land.  ","date":"2026-02-05","screenshot":"screenshots/game-start-drop_game.jpg","playUrl":"games/drop_game/index.html"},
+    {"id":"tower","title":"Tower","genre":"Physics-Puzzle / Action  ","description":"Stack falling blocks to build the tallest tower possible  ","date":"2026-02-03","screenshot":"screenshots/game-start-tower.jpg","playUrl":"games/tower/index.html"},
+    {"id":"slide","title":"Slide","genre":"Classic-Puzzle / Sokoban Variant  ","description":"Slide blocks on ice to get the target block to the goal  ","date":"2026-02-03","screenshot":"screenshots/game-start-slide.jpg","playUrl":"games/slide/index.html"},
+    {"id":"reflex","title":"Reflex","genre":"Action-Puzzle / Timing  ","description":"Tap when the rotating indicator aligns with target zones  ","date":"2026-02-03","screenshot":"screenshots/game-start-reflex.jpg","playUrl":"games/reflex/index.html"},
+    {"id":"trace","title":"Trace","genre":"Path-Drawing Puzzle  ","description":"Draw a single path through every cell in this minimalist logic puzzle.  ","date":"2026-02-02","screenshot":"screenshots/game-start-trace.jpg","playUrl":"games/trace/index.html"},
+    {"id":"tilt","title":"Tilt","genre":"Sliding Block Puzzle  ","description":"Swipe to slide all blocks simultaneously - get each to its matching goal  ","date":"2026-02-02","screenshot":"screenshots/game-start-tilt.jpg","playUrl":"games/tilt/index.html"},
+    {"id":"shatter","title":"Shatter","genre":"Drawing/Slicing Puzzle  ","description":"Draw cut lines to break shapes into the target number of pieces  ","date":"2026-02-02","screenshot":"screenshots/game-start-shatter.jpg","playUrl":"games/shatter/index.html"},
+    {"id":"ring","title":"Ring","genre":"Rotation Puzzle  ","description":"Rotate concentric rings to align all colored segments  ","date":"2026-02-02","screenshot":"screenshots/game-start-ring.jpg","playUrl":"games/ring/index.html"},
+    {"id":"push_puzzle","title":"Push","genre":"Logic/Spatial Puzzle  ","description":"Can't push without something to push against.","date":"2026-02-02","screenshot":"screenshots/game-start-push_puzzle.jpg","playUrl":"games/push_puzzle/index.html"},
+    {"id":"orbit","title":"Orbit","genre":"Timing Puzzle  ","description":"Launch satellites between planets in this minimalist orbital mechanics puzzler.  ","date":"2026-02-02","screenshot":"screenshots/game-start-orbit.jpg","playUrl":"games/orbit/index.html"},
+    {"id":"fold","title":"Fold","genre":"Paper Folding Puzzle  ","description":"Fold the paper to match the target pattern  ","date":"2026-02-02","screenshot":"screenshots/game-start-fold.jpg","playUrl":"games/fold/index.html"},
+    {"id":"flood_puzzle","title":"Flood Puzzle","genre":"Logic/Strategy Puzzle  ","description":"Conquer the board, one color at a time.","date":"2026-02-02","screenshot":"screenshots/game-start-flood_puzzle.jpg","playUrl":"games/flood_puzzle/index.html"},
+    {"id":"cascade","title":"Cascade","genre":"Puzzle/Chain Reaction  ","description":"One drop starts the avalanche.","date":"2026-02-02","screenshot":"screenshots/game-start-cascade.jpg","playUrl":"games/cascade/index.html"},
+    {"id":"bridge","title":"Bridge","genre":"Logic/Connection Puzzle  ","description":"Connect numbered islands with the exact number of bridges required  ","date":"2026-02-02","screenshot":"screenshots/game-start-bridge.jpg","playUrl":"games/bridge/index.html"},
+    {"id":"bounce","title":"Bounce","genre":"Prediction Puzzle  ","description":"Place deflectors, launch a ball, and watch your plan unfold.  ","date":"2026-02-02","screenshot":"screenshots/game-start-bounce.jpg","playUrl":"games/bounce/index.html"}
 ]
