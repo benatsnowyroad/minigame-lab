@@ -36,7 +36,10 @@ Autonomous game ideation, validation, and development using OpenClaw + Claude Co
 - Serve web build locally
 - **Take screenshot with Puppeteer:**
   ```bash
-  # Start local server, take screenshot, stop server
+  # Option 1: Use helper script (recommended)
+  ./scripts/screenshot-game.sh <game_name>
+  
+  # Option 2: Manual (if you need custom URL)
   python3 -m http.server 9002 --directory docs &
   sleep 2
   node scripts/take-screenshot.js <game_name> "http://localhost:9002/games/<game_name>/index.html"

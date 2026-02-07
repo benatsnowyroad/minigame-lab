@@ -56,10 +56,13 @@ async function main() {
   const gameName = process.argv[2];
   if (!gameName) {
     console.error('Usage: node take-screenshot.js <game_name> [url]');
+    console.error('Note: If no URL provided, defaults to localhost:9002. Start server first:');
+    console.error('  python3 -m http.server 9002 --directory docs');
     process.exit(1);
   }
   
-  const url = process.argv[3] || `https://minigame-lab.pages.dev/games/${gameName}/index.html`;
+  // Default to localhost - pipeline should start server before calling
+  const url = process.argv[3] || `http://localhost:9002/games/${gameName}/index.html`;
   
   try {
     await takeScreenshot(gameName, url);
