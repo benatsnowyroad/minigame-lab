@@ -3,7 +3,8 @@
  * Take a screenshot of a game using Puppeteer
  * Usage: node scripts/take-screenshot.js <game_name> [url]
  * 
- * If URL not provided, uses: https://minigame-lab.pages.dev/games/<game_name>/index.html
+ * If URL not provided, uses localhost:9002 (start server first)
+ * Live site: https://minigame-lab.bencollins2.workers.dev/
  */
 
 const puppeteer = require('puppeteer');
