@@ -1,5 +1,6 @@
 [
-  {"id":"rush_game","title":"Rush","genre":"Action / Endless Runner  ","description":"Swipe between lanes to dodge obstacles and collect points  ","date":"2026-02-07","screenshot":"screenshots/game-start-rush_game.jpg","playUrl":"games/rush_game/index.html"},
+  {"id":"pulse_ring","title":"Pulse Ring","genre":"Rhythm/Timing  ","description":"Tap when the expanding circle hits the target ring","date":"2026-02-08","screenshot":"screenshots/game-start-pulse_ring.jpg","playUrl":"games/pulse_ring/index.html"},
+    {"id":"rush_game","title":"Rush","genre":"Action / Endless Runner  ","description":"Swipe between lanes to dodge obstacles and collect points  ","date":"2026-02-07","screenshot":"screenshots/game-start-rush_game.jpg","playUrl":"games/rush_game/index.html"},
     {"id":"mirror_game","title":"Mirror","genre":"Spatial / Pattern Puzzle  ","description":"Recreate the target pattern as its mirror reflection  ","date":"2026-02-07","screenshot":"screenshots/game-start-mirror_game.jpg","playUrl":"games/mirror_game/index.html"},
     {"id":"flip_game","title":"Flip","genre":"Logic Puzzle  ","description":"Tap tiles to flip them and their neighbors—turn all tiles the same color  ","date":"2026-02-07","screenshot":"screenshots/game-start-flip_game.jpg","playUrl":"games/flip_game/index.html"},
     {"id":"phase_game","title":"Phase","genre":"Rhythm/Pattern Puzzle  ","description":"Tap when the circles align — master the rhythm of chaos.  ","date":"2026-02-06","screenshot":"screenshots/game-start-phase_game.jpg","playUrl":"games/phase_game/index.html"},
